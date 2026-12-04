@@ -20,6 +20,23 @@
 - API (needs a Kaggle token configured outside of code):
   `kaggle competitions download -c home-credit-default-risk -p data/raw/home_credit`
 
+### Files received (2026-12-04, uploaded manually from Kaggle)
+
+| File | Rows (excl. header) | Columns | SHA-256 |
+|---|---|---|---|
+| application_train.csv | 307511 | 122 | `52e96b895b1112e1…` |
+| application_test.csv | 48744 | 121 | `a36161331d839150…` |
+| bureau.csv | 1716428 | 17 | `9d799143423f2807…` |
+| bureau_balance.csv | 27299925 | 3 | `33e09f06174c26f0…` |
+| previous_application.csv | 1670214 | 37 | `5046cd657ee04df2…` |
+| installments_payments.csv | 13605401 | 8 | `428c2e2496e4d6d6…` |
+| POS_CASH_balance.csv | 10001358 | 8 | `0e13bc573ffa8fc2…` |
+| credit_card_balance.csv | 3840312 | 23 | `a9cdc48900d55131…` |
+| sample_submission.csv | 48744 | 2 | `95258f8383ad9da4…` |
+| HomeCredit_columns_description.csv | 219 | 5 | `eef7665398228a80…` |
+
+Row counts are physical lines and may differ slightly from record counts if any field contains a line break; exact counts will be confirmed with pandas in Phase 1.
+
 ## 2. CMHC – Residential Mortgage Industry Data
 - Dashboard: https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/residential-mortgage-industry-data-dashboard
 - File: `data/raw/cmhc/residential-mortgage-industry-data-2015-2026-en.xlsx`

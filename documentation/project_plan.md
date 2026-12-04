@@ -63,7 +63,7 @@ README with findings, methodology, limitations, screenshots, push to GitHub.
 ### Data acquisition
 - [x] CMHC Residential Mortgage Industry workbook downloaded (verified Excel, 8 sheets)
 - [ ] Decide on a mortgage arrears/delinquency source (not in the CMHC export)
-- [ ] Home Credit files downloaded (Kaggle token declined, so manual route needed)
+- [x] Home Credit files received via manual upload: all 6 core files plus bureau_balance, credit_card_balance, POS_CASH_balance (headers, row counts and file endings verified)
 
 ### Phase 1 – Data Understanding
 - [ ] Inspect each dataset (shape, dtypes, missing, duplicates)
