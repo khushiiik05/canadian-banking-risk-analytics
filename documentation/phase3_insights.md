@@ -39,9 +39,9 @@ Segments with at least 1% of applicants. Lift = segment rate ÷ portfolio rate.
   renters and people living with parents are clearly riskier.
 
 ### A3. Repayment behaviour signals (`hc_factor_risk`)
-- Past behaviour at Home Credit predicts future difficulty. More than 30% of past instalments paid late → 13.1% rate.
-  More than 50% of previous applications refused → 15.8%.
-- **Credit card utilization** is a strong warning sign: above 90% → 19.9%, versus 5.4% for cards with 0% utilization.
+- Past behaviour at Home Credit predicts future difficulty. More than 30% of past instalments paid late → 13.0% rate.
+  More than 50% of previous applications refused → 15.9%.
+- **Credit card utilization** is a strong warning sign: above 90% → 19.3%, versus 5.4% for cards with 0% utilization.
 - **Thin credit file:** no credit bureau record → 10.1%, versus 7.7% with a record.
 - **Affordability ratios are weak predictors** in this data (Information Value < 0.02). Payment-to-income does not
   separate good and bad borrowers as well as behaviour and external scores do.
@@ -107,7 +107,7 @@ customers. The right cut-off depends on the margin earned on a good loan versus 
 - **90+ day arrears at non-bank lenders more than doubled from their low:** 0.134% (2022 Q2) → 0.295% (2026 Q2).
 - **Uninsured MIE mortgages: 3.31% are 90+ days in arrears**, versus 0.13% for uninsured credit-union mortgages.
 - **Debt-service stress is rising.** The share of non-bank mortgage balances with a total debt service ratio ≥ 40%
-  rose for every lender type from 2020 Q1 to 2026 Q2: MIEs 34.2% → 39.9%, MFC/insurance/trust 32.8% → 35.5%,
+  rose for every lender type from 2020 Q1 to 2026 Q2: MIEs 34.2% → 39.8%, MFC/insurance/trust 32.8% → 35.5%,
   credit unions 26.5% → 29.7%.
 - *Not used:* bank originations by credit score, because those groups contain suppressed cells, so their shares are incomplete.
 

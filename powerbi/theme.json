@@ -1,0 +1,49 @@
+{
+  "name": "Canadian Banking Risk",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+  "foreground": "#191919",
+  "foregroundNeutralSecondary": "#666666",
+  "foregroundNeutralTertiary": "#c2c2c2",
+  "background": "#ffffff",
+  "backgroundLight": "#f9f9f9",
+  "backgroundNeutral": "#e7e7e7",
+  "tableAccent": "#257de0",
+  "good": "#0aac23",
+  "neutral": "#fbb315",
+  "bad": "#dc3c3d",
+  "maximum": "#dc3c3d",
+  "center": "#efefef",
+  "minimum": "#257de0",
+  "hyperlink": "#1757ac",
+  "textClasses": {
+    "title":   { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#191919" },
+    "header":  { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#191919" },
+    "callout": { "fontFace": "Segoe UI", "fontSize": 28, "color": "#191919" },
+    "label":   { "fontFace": "Segoe UI", "fontSize": 10, "color": "#666666" }
+  },
+  "visualStyles": {
+    "page": {
+      "*": { "background": [{ "color": { "solid": { "color": "#f9f9f9" } }, "transparency": 0 }] }
+    },
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#ffffff" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#e7e7e7" } }, "radius": 6 }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#191919" } }, "fontSize": 12 }],
+        "valueAxis": [{ "gridlineColor": { "solid": { "color": "#e7e7e7" } }, "gridlineThickness": 1,
+                        "labelColor": { "solid": { "color": "#666666" } } }],
+        "categoryAxis": [{ "labelColor": { "solid": { "color": "#666666" } }, "gridlineShow": false }],
+        "legend": [{ "show": true, "position": "Top", "labelColor": { "solid": { "color": "#666666" } } }]
+      }
+    },
+    "lineChart": {
+      "*": { "lineStyles": [{ "strokeWidth": 2, "showMarker": false }] }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#191919" } }, "fontSize": 28 }],
+        "categoryLabels": [{ "color": { "solid": { "color": "#666666" } }, "fontSize": 10 }]
+      }
+    }
+  }
+}

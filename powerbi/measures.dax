@@ -1,0 +1,195 @@
+// =====================================================================
+// DAX measures for the Canadian Banking & Financial Risk Analytics report
+//
+// How to add them: Home > Enter data > name the table "_Measures" > Load.
+// Then select _Measures and use "New measure" for each block below
+// (copy one measure at a time: everything from "Name =" to the blank line).
+//
+// Table names are the CSV file names (e.g. hc_applicant_risk).
+// Home Credit and CMHC measures are kept apart: the two sources are never combined.
+// Checks: the "expected" value next to each measure comes from the SQL views,
+// so you can confirm Power BI matches the database.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// PART A. HOME CREDIT: consumer loan portfolio
+// ---------------------------------------------------------------------
+
+Applicants =
+COUNTROWS ( hc_applicant_risk )
+// expected (no filters): 307,511
+
+Difficulties =
+SUM ( hc_applicant_risk[payment_difficulty] )
+// expected: 24,825
+
+Difficulty Rate =
+DIVIDE ( [Difficulties], [Applicants] )
+// format: Percentage, 2 decimals. expected: 8.07%
+
+Portfolio Difficulty Rate =
+CALCULATE ( [Difficulty Rate], ALL ( hc_applicant_risk ), ALL ( hc_applicant_score ) )
+// the whole-portfolio rate, ignoring every filter (used for lift)
+
+Lift vs Portfolio =
+DIVIDE ( [Difficulty Rate], [Portfolio Difficulty Rate] )
+// format: Decimal, 2 decimals. 1.00 = average; 1.50 = 50% riskier than average
+
+Share of Applicants =
+DIVIDE ( [Applicants], CALCULATE ( [Applicants], ALL ( hc_applicant_risk ), ALL ( hc_applicant_score ) ) )
+
+Share of All Difficulties =
+DIVIDE ( [Difficulties], CALCULATE ( [Difficulties], ALL ( hc_applicant_risk ), ALL ( hc_applicant_score ) ) )
+
+Credit Exposure =
+SUM ( hc_applicant_risk[credit_amount] )
+// format: Decimal, display units Billions. Currency is undisclosed, so no $ sign.
+
+Exposure with Difficulty =
+CALCULATE ( [Credit Exposure], hc_applicant_risk[payment_difficulty] = 1 )
+
+Exposure with Difficulty % =
+DIVIDE ( [Exposure with Difficulty], [Credit Exposure] )
+// expected: 7.52%
+
+Share of Exposure =
+DIVIDE ( [Credit Exposure], CALCULATE ( [Credit Exposure], ALL ( hc_applicant_risk ), ALL ( hc_applicant_score ) ) )
+
+Median Payment-to-Income =
+MEDIAN ( hc_applicant_risk[annuity_to_income] )
+// format: Percentage, 1 decimal. expected: 16.3%
+
+Median Credit-to-Income =
+MEDIAN ( hc_applicant_risk[credit_to_income] )
+// expected: 3.27
+
+Bureau Coverage % =
+DIVIDE (
+    CALCULATE ( [Applicants], hc_applicant_risk[has_bureau_history] = "t" ),
+    [Applicants]
+)
+// expected: 85.7%
+
+
+// ---------------------------------------------------------------------
+// PART B. SCORECARD
+// hc_applicant_score is linked 1:1 to hc_applicant_risk on sk_id_curr.
+// ---------------------------------------------------------------------
+
+Average Score =
+AVERAGE ( hc_applicant_score[score] )
+// format: Whole number
+
+Validation Applicants =
+CALCULATE ( [Applicants], hc_applicant_score[sample] = "val" )
+
+Validation Bad Rate =
+CALCULATE ( [Difficulty Rate], hc_applicant_score[sample] = "val" )
+
+// ---- What-if cut-off ----
+// Create first: Modeling > New parameter > Numeric range
+//   Name: Score Cutoff, Minimum 450, Maximum 650, Increment 5, Default 540,
+//   tick "Add slicer to this page". Power BI then creates the table 'Score Cutoff'
+//   and the measure [Score Cutoff Value].
+// All four measures use the validation sample only (applicants the scorecard never saw),
+// so they reproduce hc_cutoff_strategy.csv. At 540 expect: 79.27%, 5.19%, 49.19%, 18.23%.
+
+Approval Rate at Cutoff =
+VAR cutoff = [Score Cutoff Value]
+RETURN
+    DIVIDE (
+        CALCULATE ( [Applicants], hc_applicant_score[sample] = "val", hc_applicant_score[score] >= cutoff ),
+        CALCULATE ( [Applicants], hc_applicant_score[sample] = "val" )
+    )
+
+Bad Rate of Approved =
+VAR cutoff = [Score Cutoff Value]
+RETURN
+    CALCULATE ( [Difficulty Rate], hc_applicant_score[sample] = "val", hc_applicant_score[score] >= cutoff )
+
+Bads Avoided % =
+VAR cutoff = [Score Cutoff Value]
+RETURN
+    DIVIDE (
+        CALCULATE ( [Difficulties], hc_applicant_score[sample] = "val", hc_applicant_score[score] < cutoff ),
+        CALCULATE ( [Difficulties], hc_applicant_score[sample] = "val" )
+    )
+
+Goods Declined % =
+VAR cutoff = [Score Cutoff Value]
+VAR goodsDeclined =
+    CALCULATE ( [Applicants] - [Difficulties], hc_applicant_score[sample] = "val", hc_applicant_score[score] < cutoff )
+VAR allGoods =
+    CALCULATE ( [Applicants] - [Difficulties], hc_applicant_score[sample] = "val" )
+RETURN
+    DIVIDE ( goodsDeclined, allGoods )
+
+
+// ---------------------------------------------------------------------
+// PART C. CMHC: Canadian mortgage market (CAD)
+// ---------------------------------------------------------------------
+
+// Source values are already in percent units (0.25 means 0.25%), so divide by 100
+// and format as Percentage with 2 decimals.
+Delinquency Rate (90+ days) =
+DIVIDE ( AVERAGE ( cmhc_delinquency_rate[delinquency_rate_pct] ), 100 )
+// one row per geography and quarter: exact when a single geography is selected
+
+Latest Quarter =
+CALCULATE ( MAX ( cmhc_delinquency_rate[quarter_end] ), ALL ( cmhc_delinquency_rate ) )
+// expected: 2026-06-30
+
+Latest Delinquency Rate =
+VAR d = [Latest Quarter]
+RETURN
+    CALCULATE ( [Delinquency Rate (90+ days)], cmhc_delinquency_rate[quarter_end] = d )
+// expected for Canada: 0.25%; Ontario: 0.30%
+
+Delinquency YoY Change (pp) =
+VAR d = [Latest Quarter]
+RETURN
+    CALCULATE ( AVERAGE ( cmhc_delinquency_rate[yoy_change_pp] ), cmhc_delinquency_rate[quarter_end] = d )
+// percentage points; custom format string:  +0.00" pp";-0.00" pp";0.00" pp"
+
+Delinquency 2019 Average =
+CALCULATE ( [Delinquency Rate (90+ days)], cmhc_delinquency_rate[year] = 2019 )
+// expected for Canada: 0.29% (0.285%)
+
+Balance Outstanding =
+SUM ( cmhc_market_share[value_outstanding_cad] )
+// format: Currency $ (CAD), display units Billions
+
+Market Share =
+DIVIDE (
+    [Balance Outstanding],
+    CALCULATE ( [Balance Outstanding], ALL ( cmhc_market_share[lender_type] ) )
+)
+// put on visuals with one quarter selected (or reporting_date on the axis). Banks 2026 Q2: 80.4%
+
+Insured Share =
+DIVIDE ( AVERAGE ( cmhc_market_share[pct_insured] ), 100 )
+// valid per lender type per quarter (the SQL handles suppressed cells). Banks 2026 Q2: 25.1%
+
+Non-bank 90+ Day Arrears Rate =
+CALCULATE (
+    DIVIDE ( SUM ( cmhc_nonbank_arrears[loans_in_arrears] ), SUM ( cmhc_nonbank_arrears[loans_outstanding] ) ),
+    cmhc_nonbank_arrears[arrears_bucket] = "Over 90 Days"
+)
+// loans_outstanding repeats on every arrears bucket, so the bucket filter is required.
+// expected: all non-banks 2026 Q2 = 0.295%, low 0.134% in 2022 Q2
+
+High Debt-Service Share (TDSR >= 40%) =
+VAR complete =
+    FILTER (
+        cmhc_risk_mix,
+        cmhc_risk_mix[measure] = "Value outstanding"
+            && cmhc_risk_mix[dimension] = "Total Debt Service Ratio Category"
+            && cmhc_risk_mix[complete_group] = "t"
+    )
+RETURN
+    DIVIDE (
+        SUMX ( FILTER ( complete, NOT ( LEFT ( cmhc_risk_mix[category], 4 ) IN { "0 < ", "30 <", "35 <" } ) ), cmhc_risk_mix[value] ),
+        SUMX ( complete, cmhc_risk_mix[value] )
+    )
+// put on a line chart with lender_type in the legend. 2026 Q2: MIE 39.8%, MFC 35.5%, CU 29.7%

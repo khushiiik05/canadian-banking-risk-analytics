@@ -5,7 +5,8 @@ It analyses consumer loan portfolios, repayment behaviour and default risk, buil
 machine learning model to predict loan repayment difficulties, and gives context from
 aggregate Canadian residential mortgage market data.
 
-> **Status:** Data preparation and SQL risk scorecard complete (validation AUC 0.736). Next: SQL analytics and Power BI. See the checklist in
+> **Status:** Data preparation, SQL risk scorecard (validation AUC 0.736) and SQL analytics complete. Power BI dashboard in progress
+> ([build guide](powerbi/dashboard_build_guide.md)). Key findings: [phase3_insights.md](documentation/phase3_insights.md). See the checklist in
 > [documentation/project_plan.md](documentation/project_plan.md).
 
 ## Business questions
