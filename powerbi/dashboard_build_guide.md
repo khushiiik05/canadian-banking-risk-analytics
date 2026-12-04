@@ -38,7 +38,7 @@ Power BI names each table after its file (e.g. `hc_applicant_risk`). Keep these 
 
 | Load these | Used on page |
 |---|---|
-| `hc_applicant_risk.csv` (96 MB; about 1 min) | 1, 2 |
+| `hc_applicant_risk.csv` (slim download version: the 13 columns the report uses, 35 MB; about 1 min) | 1, 2 |
 | `hc_applicant_score.csv` | 1, 4 |
 | `hc_portfolio_kpis.csv`, `hc_segment_risk.csv` | 1, 2 |
 | `hc_factor_risk.csv`, `hc_factor_iv.csv` | 3 |
