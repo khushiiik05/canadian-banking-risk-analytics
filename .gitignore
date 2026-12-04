@@ -9,9 +9,8 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Data (too large / licensed - re-download using documentation/data_sources.md)
-data/raw/**
-data/processed/**
-data/curated/**
+data/**/*
+!data/**/
 !data/**/.gitkeep
 
 # Model binaries
