@@ -13,3 +13,10 @@
 \copy (SELECT * FROM cmhc.geography ORDER BY row_order) TO 'data/curated/cmhc_geography.csv' WITH (FORMAT csv, HEADER true)
 \copy (SELECT * FROM cmhc.mortgage_industry ORDER BY measure, reporting_date, lender_type, insurance_status, dimension, category) TO 'data/curated/cmhc_mortgage_industry.csv' WITH (FORMAT csv, HEADER true)
 \copy (SELECT * FROM cmhc.v_nonbank_arrears ORDER BY reporting_date, lender_type, insurance_status, arrears_bucket) TO 'data/curated/cmhc_nonbank_arrears.csv' WITH (FORMAT csv, HEADER true)
+
+-- Scorecard (Home Credit). Score = points total; higher = lower risk.
+\copy (SELECT s.sk_id_curr, s.sample, s.score, s.risk_band FROM scorecard.applicant_score s ORDER BY 1) TO 'data/curated/hc_applicant_score.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT p.factor, f.family, p.bin, p.points, p.woe, p.dev_applicants, p.dev_bad_rate_pct FROM scorecard.points p JOIN scorecard.selected_factors f USING (factor) ORDER BY 1, 3) TO 'data/curated/hc_scorecard_points.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM scorecard.factor_iv ORDER BY information_value DESC) TO 'data/curated/hc_factor_iv.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM scorecard.v_band_performance ORDER BY sample, risk_band) TO 'data/curated/hc_band_performance.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM scorecard.v_fairness ORDER BY attribute, grp) TO 'data/curated/hc_scorecard_fairness.csv' WITH (FORMAT csv, HEADER true)

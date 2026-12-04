@@ -47,6 +47,17 @@ WITH checks(check_name, expected, actual) AS (
     UNION ALL SELECT 'cmhc geographies without province',0,    (SELECT count(*) FROM cmhc.geography WHERE province_code IS NULL)
     UNION ALL SELECT 'cmhc industry rows (7 sheets)',    11896,(SELECT count(*) FROM cmhc.mortgage_industry)
     UNION ALL SELECT 'cmhc suppressed cells kept NULL',  1958, (SELECT count(*) FROM cmhc.mortgage_industry WHERE is_suppressed)
+
+    -- Scorecard
+    UNION ALL SELECT 'scorecard: every applicant scored',  (SELECT count(*) FROM mart.applicant_risk), (SELECT count(*) FROM scorecard.applicant_score)
+    UNION ALL SELECT 'scorecard: 9 bins per applicant',    0, (SELECT count(*) FROM (SELECT sk_id_curr FROM scorecard.applicant_bins b
+                                                               JOIN scorecard.selected_factors USING (factor) GROUP BY 1 HAVING count(*) <> 9) s)
+    UNION ALL SELECT 'scorecard: every bin has points',    0, (SELECT count(*) FROM scorecard.bin_woe w JOIN scorecard.selected_factors USING (factor)
+                                                               LEFT JOIN scorecard.points p USING (factor, bin) WHERE p.points IS NULL)
+    UNION ALL SELECT 'scorecard: validation AUC >= 0.70',  1, (SELECT (auc >= 0.70)::int FROM scorecard.v_performance WHERE sample = 'val')
+    UNION ALL SELECT 'scorecard: bad rate rises A->E (val)', 1, (SELECT (bool_and(bad_rate_pct > prev))::int FROM (
+                                                               SELECT bad_rate_pct, lag(bad_rate_pct) OVER (ORDER BY risk_band) prev
+                                                               FROM scorecard.v_band_performance WHERE sample = 'val') s WHERE prev IS NOT NULL)
 )
 SELECT CASE WHEN expected = actual THEN 'PASS' ELSE 'FAIL' END AS result, check_name, expected, actual
 FROM checks;

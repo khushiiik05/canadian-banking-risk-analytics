@@ -8,18 +8,20 @@ set -a; source .env; set +a
 export PGOPTIONS="-c client_min_messages=warning"   # hide routine NOTICEs, keep errors
 PSQL="psql -X -q -v ON_ERROR_STOP=1"
 
-echo "1/6 Raw layer: create tables and load Home Credit CSVs (~3 min)"
+echo "1/7 Raw layer: create tables and load Home Credit CSVs (~3 min)"
 $PSQL -f sql/01_raw_tables.sql -f sql/02_load_raw.sql > /dev/null
-echo "2/6 Clean layer: apply data-quality rules (~7 min)"
+echo "2/7 Clean layer: apply data-quality rules (~7 min)"
 $PSQL -f sql/03_clean.sql > /dev/null
-echo "3/6 Mart layer: one row per applicant"
+echo "3/7 Mart layer: one row per applicant"
 $PSQL -f sql/04_mart.sql > /dev/null
-echo "4/6 CMHC: convert Excel to CSV, then load and reshape in SQL"
+echo "4/7 CMHC: convert Excel to CSV, then load and reshape in SQL"
 .venv/bin/python -m src.export_cmhc_csv > /dev/null
 $PSQL -f sql/05_cmhc.sql > /dev/null
-echo "5/6 Export curated CSVs for Power BI"
+echo "5/7 Risk scorecard: bins, WoE/IV, points, scores, validation"
+$PSQL -f sql/08_scorecard_bins.sql -f sql/09_scorecard_model.sql > /dev/null
+echo "6/7 Export curated CSVs for Power BI"
 $PSQL -f sql/07_export_powerbi.sql
-echo "6/6 Data quality checks"
+echo "7/7 Data quality checks"
 RESULTS=$($PSQL -f sql/06_quality_checks.sql)
 echo "$RESULTS"
 if grep -q "FAIL" <<< "$RESULTS"; then

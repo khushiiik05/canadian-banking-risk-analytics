@@ -5,7 +5,7 @@ It analyses consumer loan portfolios, repayment behaviour and default risk, buil
 machine learning model to predict loan repayment difficulties, and gives context from
 aggregate Canadian residential mortgage market data.
 
-> **Status:** Phase 2 (Data Preparation in SQL) complete; Phase 3 (SQL Analytics) awaiting approval. See the checklist in
+> **Status:** Data preparation and SQL risk scorecard complete (validation AUC 0.736). Next: SQL analytics and Power BI. See the checklist in
 > [documentation/project_plan.md](documentation/project_plan.md).
 
 ## Business questions
@@ -56,6 +56,7 @@ documentation/          Project plan, data dictionary, data sources
 | `clean` | Data-quality rules applied ([cleaning_rules.md](documentation/cleaning_rules.md)) |
 | `mart` | `applicant_risk`: one row per applicant with credit-history summaries |
 | `cmhc` | Canadian mortgage delinquency rates, mortgage industry statistics, non-bank arrears |
+| `scorecard` | SQL risk scorecard: bins, WoE/IV, points, applicant scores, validation ([model card](documentation/scorecard_model_card.md)) |
 
 ## Setup and run
 ```bash
@@ -63,7 +64,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env      # then set your PostgreSQL credentials
-./run_pipeline.sh         # builds raw -> clean -> mart -> cmhc, exports CSVs, runs 25 quality checks
+./run_pipeline.sh         # builds raw -> clean -> mart -> cmhc -> scorecard, exports CSVs, runs 30 quality checks
 ```
 
 ## Disclaimer

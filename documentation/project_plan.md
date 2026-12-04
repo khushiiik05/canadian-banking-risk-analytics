@@ -31,10 +31,10 @@ Portfolio KPIs (payment-difficulty rate, exposure, segments), repayment behaviou
 credit bureau history, risk segmentation, CMHC delinquency and arrears trends by province, city and lender type.
 *Deliverables:* `sql/` analytical queries and views, written insights.
 
-### Phase 4 – Predictive model (scope to be confirmed)
-Original plan: Python ML model (logistic regression → LightGBM) to predict payment difficulty.
-Direction given on 2026-12-04: "use SQL, then Power BI for projections". Pending decision:
-keep the Python model, replace it with a transparent SQL rule-based risk score, or drop it.
+### Phase 4 – Risk scorecard in SQL ✅
+Decision (2026-12-04): build the predictive model in SQL. Weight-of-Evidence points scorecard,
+70/30 development/validation split, AUC/Gini/KS/PSI validation, fairness review.
+*Deliverables:* `sql/08_scorecard_bins.sql`, `sql/09_scorecard_model.sql`, `documentation/scorecard_model_card.md`.
 
 ### Phase 5 – Power BI Dashboard & Projections
 Curated tables → Power BI. Pages: Executive Summary, Portfolio Risk, Repayment Behaviour,
@@ -78,8 +78,17 @@ README with findings, methodology, limitations, screenshots, push to GitHub.
 - [x] 25 automated data quality checks, all PASS (`sql/06_quality_checks.sql`)
 - [x] Curated CSVs exported for Power BI (`data/curated/`)
 - [x] One-command rebuild (`run_pipeline.sh`), tested end-to-end
-- [ ] **Awaiting approval to start Phase 3 (SQL Analytics)**
-- [ ] Decision pending: predictive model scope (Phase 4)
+- [ ] Phase 3 (SQL Analytics): awaiting approval
 
-### Phases 3–6
-- [ ] Not started (awaiting approval)
+### Phase 4 – Risk scorecard (SQL)
+- [x] 18 candidate factors binned; WoE and IV on development sample
+- [x] 9 factors selected (one per family); points scaled 600 = 50:1 odds, PDO 20
+- [x] Validation AUC 0.7356 / Gini 0.4711 / KS 0.3447 (cross-checked with scikit-learn)
+- [x] Risk bands A–E: validation bad rate 1.93% → 19.66%; PSI 0.00006
+- [x] Fairness review: young applicants modestly over-penalised (documented; decision pending)
+- [x] Added to pipeline, Power BI export and quality checks (30 checks)
+
+### Remaining
+- [ ] Phase 3: SQL analytics (portfolio KPIs, segments, CMHC trends)
+- [ ] Phase 5: Power BI dashboard and projections
+- [ ] Phase 6: documentation polish, GitHub (blocked: GitHub connection needs reconnecting)
