@@ -20,3 +20,13 @@
 \copy (SELECT * FROM scorecard.factor_iv ORDER BY information_value DESC) TO 'data/curated/hc_factor_iv.csv' WITH (FORMAT csv, HEADER true)
 \copy (SELECT * FROM scorecard.v_band_performance ORDER BY sample, risk_band) TO 'data/curated/hc_band_performance.csv' WITH (FORMAT csv, HEADER true)
 \copy (SELECT * FROM scorecard.v_fairness ORDER BY attribute, grp) TO 'data/curated/hc_scorecard_fairness.csv' WITH (FORMAT csv, HEADER true)
+
+-- Phase 3 analytics views
+\copy (SELECT * FROM analytics.hc_portfolio_kpis) TO 'data/curated/hc_portfolio_kpis.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.hc_segment_risk ORDER BY dimension, segment) TO 'data/curated/hc_segment_risk.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.hc_factor_risk ORDER BY factor, bin) TO 'data/curated/hc_factor_risk.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.hc_risk_band_summary ORDER BY risk_band) TO 'data/curated/hc_risk_band_summary.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.hc_cutoff_strategy ORDER BY cutoff) TO 'data/curated/hc_cutoff_strategy.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.cmhc_delinquency_summary ORDER BY geo_level, geography) TO 'data/curated/cmhc_delinquency_summary.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.cmhc_market_share ORDER BY reporting_date, lender_type) TO 'data/curated/cmhc_market_share.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.cmhc_risk_mix ORDER BY reporting_date, lender_type, measure, dimension, category) TO 'data/curated/cmhc_risk_mix.csv' WITH (FORMAT csv, HEADER true)

@@ -55,6 +55,16 @@ WITH checks(check_name, expected, actual) AS (
     UNION ALL SELECT 'scorecard: every bin has points',    0, (SELECT count(*) FROM scorecard.bin_woe w JOIN scorecard.selected_factors USING (factor)
                                                                LEFT JOIN scorecard.points p USING (factor, bin) WHERE p.points IS NULL)
     UNION ALL SELECT 'scorecard: validation AUC >= 0.70',  1, (SELECT (auc >= 0.70)::int FROM scorecard.v_performance WHERE sample = 'val')
+    -- Analytics
+    UNION ALL SELECT 'analytics: each segment dimension covers all applicants', 0,
+              (SELECT count(*) FROM (SELECT dimension FROM analytics.hc_segment_risk GROUP BY 1
+                                     HAVING sum(applicants) <> (SELECT count(*) FROM mart.applicant_risk)) s)
+    UNION ALL SELECT 'analytics: risk bands hold all difficulties', (SELECT sum(payment_difficulty) FROM mart.applicant_risk),
+              (SELECT sum(difficulties) FROM analytics.hc_risk_band_summary)
+    UNION ALL SELECT 'analytics: delinquency summary has 45 geographies', 45, (SELECT count(*) FROM analytics.cmhc_delinquency_summary)
+    UNION ALL SELECT 'analytics: market shares sum to 100% per quarter', 0,
+              (SELECT count(*) FROM (SELECT reporting_date FROM analytics.cmhc_market_share WHERE market_share_pct IS NOT NULL
+                                     GROUP BY 1 HAVING abs(sum(market_share_pct) - 100) > 0.05) s)
     UNION ALL SELECT 'scorecard: bad rate rises A->E (val)', 1, (SELECT (bool_and(bad_rate_pct > prev))::int FROM (
                                                                SELECT bad_rate_pct, lag(bad_rate_pct) OVER (ORDER BY risk_band) prev
                                                                FROM scorecard.v_band_performance WHERE sample = 'val') s WHERE prev IS NOT NULL)

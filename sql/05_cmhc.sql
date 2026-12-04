@@ -159,6 +159,12 @@ UNION ALL
 SELECT reporting_date, lender_type, insurance_status, dimension, category,
        'Value originated', 'CAD', value FROM cmhc.stg_rmi_v_originated;
 
+-- The two "outstanding" sheets spell the same dimension differently; standardise it.
+UPDATE cmhc.mortgage_industry SET dimension = 'Loan to Value Ratio Category'
+WHERE dimension = 'Loan To Value Ratio Category';
+UPDATE cmhc.mortgage_industry SET dimension = 'Mortgage Increase Type'
+WHERE dimension = 'Mortgage Increases Type';
+
 -- Blank cells were suppressed by CMHC for confidentiality: keep them NULL and flag them.
 ALTER TABLE cmhc.mortgage_industry
     ADD COLUMN is_suppressed BOOLEAN,

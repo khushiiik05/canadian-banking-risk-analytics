@@ -19,6 +19,8 @@ echo "4/7 CMHC: convert Excel to CSV, then load and reshape in SQL"
 $PSQL -f sql/05_cmhc.sql > /dev/null
 echo "5/7 Risk scorecard: bins, WoE/IV, points, scores, validation"
 $PSQL -f sql/08_scorecard_bins.sql -f sql/09_scorecard_model.sql > /dev/null
+echo "   + SQL analytics views"
+$PSQL -f sql/10_analytics.sql > /dev/null
 echo "6/7 Export curated CSVs for Power BI"
 $PSQL -f sql/07_export_powerbi.sql
 echo "7/7 Data quality checks"
