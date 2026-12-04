@@ -1,0 +1,30 @@
+# Secrets
+.env
+kaggle.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Data (too large / licensed - re-download using documentation/data_sources.md)
+data/raw/**
+data/processed/**
+data/curated/**
+!data/**/.gitkeep
+
+# Model binaries
+models/*.pkl
+models/*.joblib
+models/*.txt
+
+# Power BI local cache
+powerbi/*.pbix.bak
+*.pbit.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
