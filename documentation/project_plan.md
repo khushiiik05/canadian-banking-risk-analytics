@@ -21,31 +21,27 @@ For each file: rows/columns, data types, missing values, duplicates, primary/for
 TARGET explanation, table relationships, initial data dictionary.
 *Deliverables:* `notebooks/01_data_understanding.ipynb`, `documentation/data_dictionary.md`, ER diagram.
 
-### Phase 2 – Data Preparation & PostgreSQL Load
-Cleaning rules (anomalies like `DAYS_EMPLOYED = 365243`, missing-value strategy, data types),
-load raw → staging → clean schemas in PostgreSQL, CMHC reshaping into tidy tables.
-*Deliverables:* `src/` ETL modules, `sql/01_schema.sql`, `sql/02_staging.sql`, data quality checks.
+### Phase 2 – Data Preparation in SQL (PostgreSQL) ✅
+Layered database: `raw` (exact copies) → `clean` (Phase 1 rules applied) → `mart` (one row per applicant)
+plus `cmhc` (Canadian market data reshaped to long format). Re-runnable data quality checks.
+*Deliverables:* `sql/01`–`07`, `run_pipeline.sh`, `documentation/cleaning_rules.md`, curated CSVs for Power BI.
 
-### Phase 3 – SQL Analytics & EDA
-Portfolio KPIs (default rate, exposure, segments), repayment behaviour (late and short payments),
-bureau credit history, CMHC market trends by province and lender type.
-*Deliverables:* `sql/` analytical views, EDA notebook, figures, written insights.
+### Phase 3 – SQL Analytics
+Portfolio KPIs (payment-difficulty rate, exposure, segments), repayment behaviour (late and short payments),
+credit bureau history, risk segmentation, CMHC delinquency and arrears trends by province, city and lender type.
+*Deliverables:* `sql/` analytical queries and views, written insights.
 
-### Phase 4 – Feature Engineering
-Aggregate bureau, instalment and previous-application history to one row per applicant
-(in SQL and/or pandas). Business-meaningful ratios (credit-to-income, annuity-to-income, etc.).
+### Phase 4 – Predictive model (scope to be confirmed)
+Original plan: Python ML model (logistic regression → LightGBM) to predict payment difficulty.
+Direction given on 2026-12-04: "use SQL, then Power BI for projections". Pending decision:
+keep the Python model, replace it with a transparent SQL rule-based risk score, or drop it.
 
-### Phase 5 – Machine Learning
-Baseline logistic regression → gradient boosting (LightGBM). Stratified validation, ROC-AUC,
-PR-AUC, KS statistic, calibration, business threshold selection, SHAP explanations, fairness
-review of sensitive attributes.
-*Deliverables:* `models/`, model card, scored risk bands.
+### Phase 5 – Power BI Dashboard & Projections
+Curated tables → Power BI. Pages: Executive Summary, Portfolio Risk, Repayment Behaviour,
+Canadian Mortgage Market (CMHC, kept separate). Projections: Power BI forecasting on the quarterly
+CMHC delinquency series (Canada, provinces, cities) and non-bank arrears.
 
-### Phase 6 – Power BI Dashboard
-Curated tables/views → Power BI. Pages: Executive Summary, Portfolio Risk, Repayment Behaviour,
-Model Risk Scores, Canadian Mortgage Market (CMHC, kept separate).
-
-### Phase 7 – Documentation & Portfolio Polish
+### Phase 6 – Documentation & Portfolio Polish
 README with findings, methodology, limitations, screenshots, push to GitHub.
 
 ## Checklist
@@ -72,7 +68,18 @@ README with findings, methodology, limitations, screenshots, push to GitHub.
 - [x] Initial data dictionary: `documentation/data_dictionary.md` + `data_dictionary_columns.csv`
 - [x] CMHC workbooks profiled
 - [x] Phase 2 action list drafted (notebook section 10)
-- [ ] **Awaiting approval to start Phase 2**
+- [x] Approved; Phase 2 started
 
-### Phases 2–7
+### Phase 2 – Data Preparation (SQL)
+- [x] Raw layer: 8 tables loaded, row counts reconcile exactly with source files
+- [x] Clean layer: rules R1–R9 applied and verified (`documentation/cleaning_rules.md`)
+- [x] Mart: `mart.applicant_risk`, 307,511 rows × 59 columns, hand-checked against raw
+- [x] CMHC: delinquency (2,520 rows), mortgage industry (11,896 rows), non-bank arrears view
+- [x] 25 automated data quality checks, all PASS (`sql/06_quality_checks.sql`)
+- [x] Curated CSVs exported for Power BI (`data/curated/`)
+- [x] One-command rebuild (`run_pipeline.sh`), tested end-to-end
+- [ ] **Awaiting approval to start Phase 3 (SQL Analytics)**
+- [ ] Decision pending: predictive model scope (Phase 4)
+
+### Phases 3–6
 - [ ] Not started (awaiting approval)

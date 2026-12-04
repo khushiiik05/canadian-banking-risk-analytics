@@ -5,7 +5,7 @@ It analyses consumer loan portfolios, repayment behaviour and default risk, buil
 machine learning model to predict loan repayment difficulties, and gives context from
 aggregate Canadian residential mortgage market data.
 
-> **Status:** Phase 1 (Data Understanding) complete; Phase 2 (Data Preparation) awaiting approval. See the checklist in
+> **Status:** Phase 2 (Data Preparation in SQL) complete; Phase 3 (SQL Analytics) awaiting approval. See the checklist in
 > [documentation/project_plan.md](documentation/project_plan.md).
 
 ## Business questions
@@ -49,12 +49,21 @@ powerbi/                Power BI file and dashboard notes
 documentation/          Project plan, data dictionary, data sources
 ```
 
-## Setup
+## Database design (PostgreSQL)
+| Schema | Contents |
+|---|---|
+| `raw` | Exact copies of the Home Credit CSVs (never modified) |
+| `clean` | Data-quality rules applied ([cleaning_rules.md](documentation/cleaning_rules.md)) |
+| `mart` | `applicant_risk`: one row per applicant with credit-history summaries |
+| `cmhc` | Canadian mortgage delinquency rates, mortgage industry statistics, non-bank arrears |
+
+## Setup and run
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # then set your PostgreSQL credentials
+cp .env.example .env      # then set your PostgreSQL credentials
+./run_pipeline.sh         # builds raw -> clean -> mart -> cmhc, exports CSVs, runs 25 quality checks
 ```
 
 ## Disclaimer
