@@ -62,14 +62,17 @@ README with findings, methodology, limitations, screenshots, push to GitHub.
 
 ### Data acquisition
 - [x] CMHC Residential Mortgage Industry workbook downloaded (verified Excel, 8 sheets)
-- [ ] Decide on a mortgage arrears/delinquency source (not in the CMHC export)
+- [x] Mortgage delinquency source: CMHC/Equifax delinquency table downloaded; non-bank arrears also found inside the industry workbook
 - [x] Home Credit files received via manual upload: all 6 core files plus bureau_balance, credit_card_balance, POS_CASH_balance (headers, row counts and file endings verified)
 
 ### Phase 1 – Data Understanding
-- [ ] Inspect each dataset (shape, dtypes, missing, duplicates)
-- [ ] Keys and relationships
-- [ ] TARGET explanation and class balance
-- [ ] Initial data dictionary
+- [x] Inspect each dataset (shape, dtypes, missing, duplicates): `notebooks/01_data_understanding.ipynb`
+- [x] Keys and relationships (primary/foreign key checks, ER diagram)
+- [x] TARGET explanation and class balance (8.07% positive)
+- [x] Initial data dictionary: `documentation/data_dictionary.md` + `data_dictionary_columns.csv`
+- [x] CMHC workbooks profiled
+- [x] Phase 2 action list drafted (notebook section 10)
+- [ ] **Awaiting approval to start Phase 2**
 
 ### Phases 2–7
 - [ ] Not started (awaiting approval)

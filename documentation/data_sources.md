@@ -45,7 +45,16 @@ Row counts are physical lines and may differ slightly from record counts if any 
 - Underlying sources: OSFI E2 Mortgage Loans Report (chartered banks) and the Statistics Canada Survey of Non-Bank Mortgage Lenders.
 - Sheets: Applications, Approvals, Mortgage Decreases, Number of Loans Originated, Number of Loans Outstanding, Total Loan Value Outstanding, Total Loan Value Originated.
 
-### Known gap: arrears / delinquency
-The Excel export does **not** contain arrears (delinquency) data. CMHC shows arrears only in
-its interactive dashboard, and only for non-bank lenders. A separate, verified delinquency
-source must be chosen before the mortgage delinquency analysis (decision pending).
+### Arrears in this workbook
+Arrears are not a separate sheet. They appear as `Dimension = "Arrear Type"` in the *Outstanding* sheets,
+for **non-bank lenders only** (credit unions, MFC/insurance/trust companies, MIEs), 2020 Q1 – 2026 Q2.
+(An earlier note in this file wrongly said the export had no arrears data; corrected during Phase 1.)
+
+## 3. CMHC – Mortgage Delinquency Rate: Canada, Provinces and CMAs
+- Page: https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/mortgage-and-debt/mortgage-delinquency-rate-canada-provinces-cmas
+- File: `data/raw/cmhc/mortgage-delinquency-rate-ca-prov-cmas-2012-q3-2026-q2-en.xlsx`
+  - Downloaded 2026-12-04, published 2026-11-27 (data last updated October 2026)
+  - SHA-256: `b73878fed7f2a7d9f5c5336c2bb4e6313185b02ac2ee4f3f36839452ae2c2339`
+- Underlying source: Equifax Canada. Delinquency = mortgages 90+ days past due; not seasonally adjusted.
+- Coverage: Canada, 10 provinces, 34 metropolitan areas; quarterly 2012 Q3 – 2026 Q2. Covers all lender types (unlike the non-bank-only arrears above).
+- Note: the page's Download button gets its link from a script, so the direct file URL above was read from the page after it loaded.

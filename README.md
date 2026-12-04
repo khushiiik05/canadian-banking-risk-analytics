@@ -5,7 +5,7 @@ It analyses consumer loan portfolios, repayment behaviour and default risk, buil
 machine learning model to predict loan repayment difficulties, and gives context from
 aggregate Canadian residential mortgage market data.
 
-> **Status:** Setup complete. Phase 1 (Data Understanding) not started. See the checklist in
+> **Status:** Phase 1 (Data Understanding) complete; Phase 2 (Data Preparation) awaiting approval. See the checklist in
 > [documentation/project_plan.md](documentation/project_plan.md).
 
 ## Business questions
@@ -18,7 +18,8 @@ aggregate Canadian residential mortgage market data.
 | Source | Level | Used for |
 |---|---|---|
 | [Home Credit Default Risk (Kaggle)](https://www.kaggle.com/competitions/home-credit-default-risk/data) | Individual loan applications | Loan analytics, risk segmentation, ML |
-| [CMHC Residential Mortgage Industry Data](https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/residential-mortgage-industry-data-dashboard) | Aggregate (Canada / province / lender type) | Canadian mortgage market context |
+| [CMHC Residential Mortgage Industry Data](https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/residential-mortgage-industry-data-dashboard) | Aggregate (Canada / lender type) | Mortgage volumes, risk mix, non-bank arrears |
+| [CMHC Mortgage Delinquency Rate (Equifax)](https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/mortgage-and-debt/mortgage-delinquency-rate-canada-provinces-cmas) | Aggregate (Canada / province / metro area) | Mortgage delinquency trends |
 
 **These two sources are never joined.** Home Credit is an international consumer-lending
 dataset. It contains no Canadian borrowers and does not represent CMHC's mortgage holders.
